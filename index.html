@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Epic Giveaway Event</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & BASICS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #0f0c29;
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #4a148c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Background Icons */
+        .floating-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .float-icon {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.15;
+            animation: floatUp 15s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.2; }
+            90% { opacity: 0.2; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Canvas for Particles */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            z-index: 2;
+            width: 90%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInCard 1s ease-out forwards 0.3s;
+            text-align: center;
+        }
+
+        @keyframes fadeInCard {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HERO SECTION --- */
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            /* Neon Glow Effect */
+            color: #fff;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px #ff00de,
+                0 0 30px #ff00de,
+                0 0 40px #ff00de;
+            animation: glowPulse 2s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #ff00de; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #ff00de, 0 0 40px #ff00de; }
+        }
+
+        .subheading {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            margin-bottom: 40px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* --- BUTTON GRID --- */
+        .grid-buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        /* Tablet/Desktop adjustment */
+        @media (min-width: 600px) {
+            .grid-buttons {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* --- BUTTON STYLES --- */
+        .btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-radius: 15px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        /* Button Gradients */
+        .btn-car { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+        .btn-phone { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        .btn-laptop { background: linear-gradient(135deg, #2193b0, #6dd5ed); }
+        .btn-cash { background: linear-gradient(135deg, #f7971e, #ffd200); }
+        .btn-gift { background: linear-gradient(135deg, #834d9b, #d04ed6); }
+        .btn-crypto { background: linear-gradient(135deg, #00b09b, #96c93d); }
+
+        /* Icon inside button */
+        .btn span {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Animations */
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Continuous Pulse Animation */
+        .pulse-anim {
+            animation: subtlePulse 3s infinite;
+        }
+
+        @keyframes subtlePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* Shine Effect */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::after {
+            left: 100%;
+            transition: 0.5s;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: 40px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 2;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Icons -->
+    <div class="floating-bg" id="floating-bg">
+        <!-- Generated by JS -->
+    </div>
+
+    <!-- Canvas for Confetti -->
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h1>Claim Your Epic Giveaway Now!</h1>
+            <p class="subheading">Win Cars, Phones, Gifts, and More!</p>
+        </header>
+
+        <div class="grid-buttons">
+            <a href="https://example.com/car" target="_blank" class="btn btn-car pulse-anim" onclick="createBurst(event)">
+                <span>🏎️</span> Win a Car
+            </a>
+            <a href="https://example.com/phone" target="_blank" class="btn btn-phone pulse-anim" onclick="createBurst(event)">
+                <span>📱</span> New iPhone
+            </a>
+            <a href="https://example.com/laptop" target="_blank" class="btn btn-laptop pulse-anim" onclick="createBurst(event)">
+                <span>💻</span> Gaming Laptop
+            </a>
+            <a href="https://example.com/cash" target="_blank" class="btn btn-cash pulse-anim" onclick="createBurst(event)">
+                <span>💰</span> Cash Prize
+            </a>
+            <a href="https://example.com/gift" target="_blank" class="btn btn-gift pulse-anim" onclick="createBurst(event)">
+                <span>🎁</span> Mystery Box
+            </a>
+            <a href="https://example.com/crypto" target="_blank" class="btn btn-crypto pulse-anim" onclick="createBurst(event)">
+                <span>₿</span> Crypto Drop
+            </a>
+        </div>
+
+        <footer>
+            All giveaways are subject to <a href="#">Terms & Conditions</a>. <br>
+            © 2024 Epic Giveaways.
+        </footer>
+    </div>
+
+    <script>
+        // --- 1. FLOATING BACKGROUND ICONS ---
+        const bgContainer = document.getElementById('floating-bg');
+        const icons = ['🎁', '🚗', '📱', '💻', '💰', '✨', '🎉'];
+
+        function createFloatingIcon() {
+            const el = document.createElement('div');
+            el.classList.add('float-icon');
+            el.innerText = icons[Math.floor(Math.random() * icons.length)];
+            
+            // Random positioning
+            el.style.left = Math.random() * 100 + 'vw';
+            // Randomize animation duration slightly
+            const duration = 10 + Math.random() * 10; 
+            el.style.animationDuration = duration + 's';
+            // Random delay
+            el.style.animationDelay = '-' + (Math.random() * 15) + 's'; 
+
+            bgContainer.appendChild(el);
+        }
+
+        // Create 15 floating icons
+        for(let i=0; i<15; i++) {
+            createFloatingIcon();
+        }
+
+
+        // --- 2. PARTICLE SYSTEM (CONFETTI & BURST) ---
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y, type) {
+                this.x = x;
+                this.y = y;
+                this.type = type; // 'confetti' (falling) or 'burst' (click)
+                
+                const colors = ['#ff0055', '#0099ff', '#ffcc00', '#00ff99', '#ffffff'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                if (type === 'confetti') {
+                    this.vx = (Math.random() - 0.5) * 2;
+                    this.vy = Math.random() * 3 + 1;
+                    this.size = Math.random() * 5 + 3;
+                    this.life = 1000; // Lasts long
+                } else {
+                    // Burst effect
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 6 + 2;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed;
+                    this.size = Math.random() * 4 + 2;
+                    this.life = 60; // Short life
+                    this.decay = 0.95; // Slow down
+                }
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.type === 'confetti') {
+                    // Reset to top if falls off screen
+                    if (this.y > height) {
+                        this.y = -10;
+                        this.x = Math.random() * width;
+                    }
+                } else {
+                    // Burst physics
+                    this.vx *= this.decay;
+                    this.vy *= this.decay;
+                    this.life--;
+                    this.size *= 0.96; // Shrink
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.fillStyle = this.color;
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initConfetti() {
+            // Initial blast
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle(Math.random() * width, Math.random() * height - height, 'confetti'));
+            }
+        }
+
+        // Loop
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                
+                // Remove dead burst particles
+                if (particles[i].type === 'burst' && particles[i].life <= 0) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        // Start
+        initConfetti();
+        animate();
+
+        // --- 3. CLICK BURST EFFECT ---
+        window.createBurst = function(e) {
+            // Get click coordinates relative to viewport
+            const rect = e.target.getBoundingClientRect();
+            // Center of button or mouse click? Let's use mouse click
+            const x = e.clientX;
+            const y = e.clientY;
+
+            for (let i = 0; i < 20; i++) {
+                particles.push(new Particle(x, y, 'burst'));
+            }
+        }
+
+    </script>
+</body>
+</html>
